@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+ <title>Космос — Экскурсии по Казани и Татарстану</title>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
+ <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+ scroll-behavior: smooth;
+ touch-action: manipulation;
+ overscroll-behavior: none;
+ -webkit-user-select: none;
+ -moz-user-select: none;
+ -ms-user-select: none;
+ user-select: none;
+}
+body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background-color: #f5fafa;
+ color: #222;
+ line-height: 1.6;
+}
+nav {
+ background-color: #12B9C9;
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+}
+.button {
+ color: white;
+ padding: 10px 20px;
+ text-decoration: none;
+ font-weight: bold;
+ transition: background 0.3s;
+ background-color: #12B9C9;
+ border-radius: 30px;
+ margin: 5px;
+ display: inline-block;
+}
+.button:hover { background-color: #0fa5b3; }
+
+#snowfall {
+ position: fixed;
+ inset: 0;
+ z-index: 10;
+ overflow: hidden;
+ pointer-events: none;
+}
+#snowfall span {
+ position: absolute;
+ top: -2rem;
+ color: white;
+ line-height: 1;
+ text-shadow: 0 0 4px rgba(13, 77, 98, 0.65);
+ animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+ from { transform: translate3d(0, 0, 0) rotate(0deg); }
+ to { transform: translate3d(var(--snow-drift), calc(100vh + 2rem), 0) rotate(var(--snow-spin)); }
+}
+@media (max-width: 600px) {
+ #snowfall span:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ #snowfall { display: none; }
+}
+
+/* ---- Hero Block ---- */
+.hero {
+ position: relative;
+ /* фон управляется через JS-слайдер */
+ background-size: cover;
+ background-position: center;
+ text-align: center;
+ padding: 120px 50px;
+ color: #000;
+ transition: background-image 1s ease-in-out;
+}
+.hero-text {
+ position: relative;
+ z-index: 2;
+ background: rgba(255,255,255,0.8);
+ display: inline-block;
+ padding: 25px 35px;
+ border-radius: 14px;
+}
+.hero h1 {
+ font-size: 6rem;
+ font-weight: 600;
+ margin-bottom: 15px;
+ color: #000;
+}
+.hero p {
+ font-size: 1.2rem;
+ line-height: 1.5;
+ color: #000;
+}
+@media (max-width: 900px) {
+ .hero h1 { font-size: 4rem; }
+}
+@media (max-width: 480px) {
+ .hero {
+  padding: 50px 10px;
+ }
+ .hero h1 {
+  font-size: 2.2rem;
+  line-height: 1.1;
+ }
+ .hero p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+ }
+ .hero-text {
+  padding: 15px 20px;
+ }
+}
+
+.container {
+ max-width: 1200px;
+ margin: 40px auto;
+ padding: 0 20px;
+}
+.section-title {
+ font-size: 1.6em;
+ margin-bottom: 20px;
+ text-align: center;
+ color: #12B9C9;
+}
+.section-button {
+ text-align: center;
+ margin-bottom: 20px;
+}
+.excursions-widget-wrapper {
+ background: white;
+ padding: 20px;
+ border-radius: 10px;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+#excursion-widget-container {
+ font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+ font-size: 16px;
+ line-height: 1.7;
+ color: #333;
+ border: 6px double #12B9C9;
+ padding: 20px;
+ background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Tatar_ornament.svg/800px-Tatar_ornament.svg.png') repeat;
+ background-size: 120px;
+ background-color: #f0fafa;
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ border-radius: 12px;
+ margin: 20px 0;
+}
+#excursion-widget-container p {
+ margin-bottom: 1em;
+}
+.footer-buttons {
+ text-align: center;
+ margin: 30px 0;
+}
+.footer-buttons a {
+ display: inline-block;
+ background-color: #12B9C9;
+ color: white;
+ padding: 10px 20px;
+ border-radius: 30px;
+ margin: 5px;
+ text-decoration: none;
+ font-weight: bold;
+ transition: background 0.3s;
+}
+.footer-buttons a:hover { background-color: #0fa5b3; }
+footer {
+ background-color: #0e97a6;
+ color: white;
+ text-align: center;
+ padding: 15px;
+ font-size: 0.8em;
+}
+#powered-by { display: none; }
+.departure-block {
+ background-color: #ffffff;
+ padding: 40px 20px;
+ text-align: center;
+ border-top: 3px solid #12B9C9;
+}
+.departure-block img {
+ max-width: 100%;
+ height: auto;
+ margin-top: 20px;
+ border-radius: 10px;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.bus-photo-block {
+ display: flex;
+ gap: 20px;
+ justify-content: center;
+ flex-wrap: wrap;
+ margin-top: 30px;
+}
+.bus-photo-block img {
+ display: block;
+ width: 100%;
+ max-width: 100%;
+ border-radius: 10px;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+ object-fit: cover;
+}
+
+/* Клавиатура */
+#keyboard {
+ position: fixed;
+ bottom: 0;
+ left: 0;
+ right: 0;
+ background: #fff;
+ z-index: 9999;
+ display: none;
+ box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+ touch-action: none;
+ will-change: transform;
+ transform-origin: bottom left;
+}
+#keyboard-resize-controls {
+ position: absolute;
+ top: 5px;
+ right: 10px;
+ z-index: 10001;
+}
+#keyboard-resize-controls button {
+ font-size: 20px;
+ background-color: #12B9C9;
+ color: white;
+ border: none;
+ border-radius: 6px;
+ padding: 5px 10px;
+ margin-left: 5px;
+ cursor: pointer;
+ box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+#keyboard-resize-controls button:hover {
+ background-color: #0fa5b3;
+}
+/* 🔥 Фикс бага Windows — скрываем лупу */
+img[alt="Search"] ,
+button[title="Search"],
+div[role="button"][aria-label*="Search"],
+div[aria-label*="Поиск"],
+div[aria-label*="search"],
+div[aria-label*="лупа"],
+div[aria-label*="magnify"],
+div[class*="zoom"],
+div[class*="magnifier"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+</style>
+
+ </style>
+</head>
+
+<body>
+<div id="snowfall" aria-hidden="true"></div>
+<script>
+(() => {
+ const snowfall = document.getElementById('snowfall');
+ const flakes = document.createDocumentFragment();
+ const flakeCount = 48;
+
+ for (let i = 0; i < flakeCount; i++) {
+  const flake = document.createElement('span');
+  const duration = 11 + Math.random() * 12;
+  flake.textContent = '\u2744\uFE0E';
+  flake.style.left = `${Math.random() * 100}%`;
+  flake.style.fontSize = `${0.65 + Math.random() * 0.85}rem`;
+  flake.style.opacity = 0.45 + Math.random() * 0.5;
+  flake.style.animationDuration = `${duration}s`;
+  flake.style.animationDelay = `${-duration * (i + Math.random()) / flakeCount}s`;
+  flake.style.setProperty('--snow-drift', `${Math.random() * 120 - 60}px`);
+  flake.style.setProperty('--snow-spin', `${Math.random() * 360 - 180}deg`);
+  flakes.append(flake);
+ }
+
+ snowfall.append(flakes);
+})();
+</script>
+<nav>
+ <a href="#tatturist-excursions" class="button">Популярные экскурсии</a>
+ <a href="#about" class="button">О нас</a>
+ <a href="#departure-location" class="button">Место отправления</a>
+</nav>
+
+<div class="hero" style="background-image: url('https://www.tatturist.ru/images/1460745080.jpg');">
+ <div class="hero-text">
+  <h1>Экскурсии</h1>
+  <p>по Казани и Татарстану!<br>Авторские туры, лучшие гиды и незабываемые впечатления</p>
+ </div>
+</div>
+
+<div class="container" id="excursions">
+ <div class="section-button">
+  <a href="#tatturist-excursions" class="button">Смотреть популярные экскурсии</a>
+  <a href="#departure-location" class="button">Место отправления</a>
+ </div>
+ <div id="tatturist-excursions"></div>
+</div>
+
+<script
+ src="https://www.tatturist.ru/widget/loader.js"
+ data-partner="v1.339976.229515e88a6834077639acec4e7e37f7"
+ data-columns="3"
+ data-theme="light"
+ data-title="Экскурсии по Казани">
+</script>
+
+<div class="footer-buttons">
+ <a href="#tatturist-excursions" class="button">Смотреть популярные экскурсии</a>
+ <a href="#departure-location" class="button">Место отправления</a>
+</div>
+
+<div class="container" id="about">
+ <h2 class="section-title">О нас</h2>
+ <p>Экскурсионное Бюро Казань — это ваш надежный гид по невероятному миру Татарстана. Мы предлагаем эксклюзивные авторские туры, которые познакомят вас с историей, культурой и природой нашего региона. Наша команда опытных гидов, истинных энтузиастов своего дела, гарантирует, что ваше путешествие будет наполнено яркими впечатлениями и незабываемыми эмоциями.
+ <br><br><strong>Почему стоит выбрать именно нас?</strong>
+ <br><br>✔ Индивидуальный подход 
+ <br>✔ Профессионализм и забота 
+ <br>✔ Безупречное качество 
+ <br>✔ Культура и аутентичность
+ <br>✔ Бесплатное бронирование
+ <br>✔ Комфортабельные автобусы
+ <br>✔ Аккредитованные гиды
+ <br>✔ Бесплатный радиогид для лучшей слышимости экскурсовода
+ <br><br>Экскурсионное Бюро Казань, вы получите не просто экскурсии, а целое путешествие по пяти чувствам, которое оставит в вашем сердце частичку нашего прекрасного региона.</p>
+</div>
+
+<div class="container">
+ <h2 class="section-title">Наш транспорт</h2>
+ <div class="bus-photo-block">
+  <img src="https://www.tatturist.ru/images/kul-sharif-1080.webp" alt="Автобус 1">
+ </div>
+</div>
+
+<div class="departure-block" id="departure-location">
+ <h2 class="section-title">Место отправления</h2>
+ <p>Наши экскурсии начинаются в самом сердце города на улице Баумана — у входа в гостиницу «Шаляпин и Богоявленской Колокольни», напротив станции метро «Площадь Тукая». Удобное местоположение позволяет легко добраться из любой точки Казани.</p>
+ <img src="https://www.tatturist.ru/images/bus-place_baumana.webp" alt="Место отправления">
+ <div class="footer-buttons" style="margin-top: 30px;">
+  <a href="#tatturist-excursions" class="button">Смотреть популярные экскурсии</a>
+ </div>
+</div>
+
+<footer>
+ <p>&copy;️ 2025 Экскурсионное Бюро Казань. Все права защищены.</p>
+</footer>
+
+<div id="keyboard" class="simple-keyboard">
+ <div id="keyboard-resize-controls">
+  <button onclick="resizeKeyboard(1.1)">+</button>
+  <button onclick="resizeKeyboard(0.9)">−</button>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/index.js"></script>
+
+<script>
+// код клавиатуры (исходный + доработка под виджет)
+let keyboard = null;
+let currentInput = null;
+let currentScale = 1;
+let offsetLeft = 0;
+let offsetTop = 0;
+
+function initKeyboardForInput(input) {
+ currentInput = input;
+ if (!keyboard) {
+  keyboard = new SimpleKeyboard.default({
+   onChange: value => currentInput.value = value,
+   onKeyPress: button => {
+    if (button === "{bksp}") {
+     currentInput.value = currentInput.value.slice(0, -1);
+     keyboard.setInput(currentInput.value);
+    }
+   },
+   layout: {
+    default: [
+     "1 2 3 4 5 6 7 8 9 0 {bksp}",
+     "й ц у к е н г ш щ з х ъ {bksp} ",
+     "ф ы в а п р о л д ж э",
+     "я ч с м и т ь б ю . +",
+     "{space}"
+    ]
+   },
+   display: {
+    "{bksp}": "←",
+    "{space}": "Пробел"
+   }
+  });
+ }
+ keyboard.setInput(currentInput.value || "");
+ document.getElementById("keyboard").style.display = "block";
+}
+
+/* НОВАЯ логика: привязка ко ВСЕМ input/textarea, в т.ч. из виджета */
+function attachKeyboardToInputs() {
+ const inputs = document.querySelectorAll("input, textarea");
+ inputs.forEach(input => {
+  if (!input.dataset.keyboardBound) {
+   input.dataset.keyboardBound = "1";
+   input.addEventListener("focus", () => initKeyboardForInput(input));
+  }
+ });
+}
+
+/* Первичная привязка */
+document.addEventListener("DOMContentLoaded", attachKeyboardToInputs);
+
+/* Отслеживаем новые поля (в том числе создаваемые виджетом) */
+const observerForWidgetInputs = new MutationObserver(() => {
+ attachKeyboardToInputs();
+});
+observerForWidgetInputs.observe(document.body, { childList: true, subtree: true });
+
+/* Закрытие клавы при клике вне */
+document.addEventListener("click", e => {
+ if (!e.target.closest("input") &&
+     !e.target.closest("textarea") &&
+     !e.target.closest(".simple-keyboard")) {
+  document.getElementById("keyboard").style.display = "none";
+ }
+});
+
+/* Перетаскивание клавиатуры */
+(function() {
+ const keyboardEl = document.getElementById("keyboard");
+ let isDragging = false;
+ let startY, startX;
+
+ keyboardEl.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+   isDragging = true;
+   const touch = e.touches[0];
+   startX = touch.clientX - offsetLeft;
+   startY = touch.clientY - offsetTop;
+  }
+ });
+
+ keyboardEl.addEventListener("touchmove", e => {
+  if (isDragging && e.touches.length === 1) {
+   const touch = e.touches[0];
+   offsetLeft = touch.clientX - startX;
+   offsetTop = touch.clientY - startY;
+   keyboardEl.style.transform =
+     `scale(${currentScale}) translate(${offsetLeft / currentScale}px, ${offsetTop / currentScale}px)`;
+  }
+ });
+
+ keyboardEl.addEventListener("touchend", () => {
+  isDragging = false;
+ });
+})();
+
+function resizeKeyboard(factor) {
+ currentScale *= factor;
+ const keyboardEl = document.getElementById("keyboard");
+ keyboardEl.style.transform =
+   `scale(${currentScale}) translate(${offsetLeft / currentScale}px, ${offsetTop / currentScale}px)`;
+ keyboardEl.style.transformOrigin = "bottom left";
+}
+
+/* Блокируем жесты зума и выделение */
+['gesturestart','gesturechange','gestureend'].forEach(event => {
+ document.addEventListener(event, e => e.preventDefault());
+});
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function(event) {
+ const now = new Date().getTime();
+ if (now - lastTouchEnd <= 300) {
+  event.preventDefault();
+ }
+ lastTouchEnd = now;
+}, false);
+
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+document.addEventListener('copy', function(e) { e.preventDefault(); });
+document.addEventListener('selectstart', function(e) { e.preventDefault(); });
+</script>
+
+<!-- 🚀 АВТО-СЛАЙДЕР ФОНА HERO (5 СЕК) -->
+<script>
+function initHeroSlider() {
+ const hero = document.querySelector('.hero');
+ if (!hero) return;
+
+ const heroImages = [
+  "https://www.tatturist.ru/images/1460745080.jpg",
+  "https://www.tatturist.ru/images/2026-08-18%2015.13.10.jpg",
+  "https://www.tatturist.ru/images/exec-29b8e7f5-3ea8-4998-92b7-3b85b15c2f64.png",
+  "https://www.tatturist.ru/images/exec-8e254b0a-c190-4cf6-9cf5-25a9fbcd2fa2.png",
+  "https://www.tatturist.ru/images/exec-985e0092-76c3-41ce-8721-02c15568c459.png"
+ ];
+
+ heroImages.forEach(src => {
+  const image = new Image();
+  image.src = src;
+ });
+
+ let current = 1;
+
+ function setHeroBg() {
+  hero.style.backgroundImage = `url("${heroImages[current]}")`;
+  current = (current + 1) % heroImages.length;
+ }
+
+ window.setInterval(setHeroBg, 5000);
+}
+
+if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', initHeroSlider, { once: true });
+} else {
+ initHeroSlider();
+}
+</script>
+ 
+<!-- 🔽 WINDOWS-БАННЕР 🔽 -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+ const isWindows = navigator.userAgent.includes("Windows");
+
+ if (!isWindows) return;
+
+ const banner = document.createElement("div");
+ banner.id = "win-ad-banner";
+ banner.innerHTML = `
+ <div class="win-ad-content">
+  <span class="win-ad-text">🔥 Зимние экскурсии со скидкой 20%! Успей забронировать!</span>
+  <button class="win-ad-close">×</button>
+ </div>
+ `;
+
+ document.body.appendChild(banner);
+
+ const close = () => {
+  banner.style.top = "-120px";
+  setTimeout(() => banner.remove(), 600);
+ };
+
+ document.querySelector(".win-ad-close").onclick = close;
+
+ setTimeout(() => banner.classList.add("show"), 300);
+
+ setTimeout(close, 4000); // авто-закрытие через 4 сек
+});
+</script>
+
+<style>
+#win-ad-banner {
+ position: fixed;
+ top: -120px;
+ left: 0;
+ width: 100%;
+ background: #4CAF50;
+ color: white;
+ padding: 15px 0;
+ z-index: 999999;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+ transition: top 0.6s ease;
+}
+#win-ad-banner .win-ad-content {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 0 20px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 18px;
+ font-weight: bold;
+}
+.win-ad-close {
+ background: rgba(0,0,0,0.2);
+ border: none;
+ color: white;
+ font-size: 28px;
+ cursor: pointer;
+ padding: 0 12px;
+ border-radius: 6px;
+}
+#win-ad-banner.show {
+ top: 0;
+}
+</style>
+
+<div id="powered-by">$POWERED_BY$</div>
+
+</body>
+</html>
