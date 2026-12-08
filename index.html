@@ -6,6 +6,13 @@
  <title>Космос — Экскурсии по Казани и Татарстану</title>
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@3/build/css/index.css">
  <style>
+:root {
+ --hanuma-background: #F7F4EF;
+ --hanuma-terracotta: #934D36;
+ --hanuma-terracotta-hover: #783D2A;
+ --hanuma-brown: #3D2A23;
+ --hanuma-nav: #EFE5DC;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
  scroll-behavior: smooth;
@@ -18,12 +25,12 @@ html, body {
 }
 body {
  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
- background-color: #f5fafa;
- color: #222;
+ background-color: var(--hanuma-background);
+ color: var(--hanuma-brown);
  line-height: 1.6;
 }
 nav {
- background-color: #12B9C9;
+ background-color: var(--hanuma-nav);
  display: flex;
  justify-content: center;
  flex-wrap: wrap;
@@ -34,12 +41,12 @@ nav {
  text-decoration: none;
  font-weight: bold;
  transition: background 0.3s;
- background-color: #12B9C9;
+ background-color: var(--hanuma-terracotta);
  border-radius: 30px;
  margin: 5px;
  display: inline-block;
 }
-.button:hover { background-color: #0fa5b3; }
+.button:hover { background-color: var(--hanuma-terracotta-hover); }
 
 #snowfall {
  position: fixed;
@@ -53,7 +60,7 @@ nav {
  top: -2rem;
  color: white;
  line-height: 1;
- text-shadow: 0 0 4px rgba(13, 77, 98, 0.65);
+ text-shadow: 0 0 4px rgba(61, 42, 35, 0.65);
  animation: snow-fall linear infinite;
 }
 @keyframes snow-fall {
@@ -75,13 +82,13 @@ nav {
  background-position: center;
  text-align: center;
  padding: 120px 50px;
- color: #000;
+ color: var(--hanuma-brown);
  transition: background-image 1s ease-in-out;
 }
 .hero-text {
  position: relative;
  z-index: 2;
- background: rgba(255,255,255,0.8);
+ background: rgba(247, 244, 239, 0.92);
  display: inline-block;
  padding: 25px 35px;
  border-radius: 14px;
@@ -90,12 +97,12 @@ nav {
  font-size: 6rem;
  font-weight: 600;
  margin-bottom: 15px;
- color: #000;
+ color: var(--hanuma-terracotta);
 }
 .hero p {
  font-size: 1.2rem;
  line-height: 1.5;
- color: #000;
+ color: var(--hanuma-brown);
 }
 @media (max-width: 900px) {
  .hero h1 { font-size: 4rem; }
@@ -126,7 +133,7 @@ nav {
  font-size: 1.6em;
  margin-bottom: 20px;
  text-align: center;
- color: #12B9C9;
+ color: var(--hanuma-terracotta);
 }
 .section-button {
  text-align: center;
@@ -142,12 +149,12 @@ nav {
  font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
  font-size: 16px;
  line-height: 1.7;
- color: #333;
- border: 6px double #12B9C9;
+ color: var(--hanuma-brown);
+ border: 6px double var(--hanuma-terracotta);
  padding: 20px;
  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Tatar_ornament.svg/800px-Tatar_ornament.svg.png') repeat;
  background-size: 120px;
- background-color: #f0fafa;
+ background-color: var(--hanuma-background);
  box-shadow: 0 0 10px rgba(0,0,0,0.1);
  border-radius: 12px;
  margin: 20px 0;
@@ -161,7 +168,7 @@ nav {
 }
 .footer-buttons a {
  display: inline-block;
- background-color: #12B9C9;
+ background-color: var(--hanuma-terracotta);
  color: white;
  padding: 10px 20px;
  border-radius: 30px;
@@ -170,9 +177,9 @@ nav {
  font-weight: bold;
  transition: background 0.3s;
 }
-.footer-buttons a:hover { background-color: #0fa5b3; }
+.footer-buttons a:hover { background-color: var(--hanuma-terracotta-hover); }
 footer {
- background-color: #0e97a6;
+ background-color: var(--hanuma-brown);
  color: white;
  text-align: center;
  padding: 15px;
@@ -180,15 +187,11 @@ footer {
 }
 #powered-by { display: none; }
 .departure-block {
- background-color: #ffffff;
+ background-color: var(--hanuma-background);
  padding: 40px 20px;
  text-align: center;
- border-top: 3px solid #12B9C9;
+ border-top: 3px solid var(--hanuma-terracotta);
 }
-.departure-summary, .widget-controls { padding: 12px 16px; margin: 10px auto; max-width: 760px; border-radius: 12px; background: #eef8f9; color: #153d43; }
-.departure-summary a, .widget-controls a { color: #075b68; text-decoration: underline; font-weight: 700; display: inline-block; }
-.widget-controls { text-align: center; }
-.widget-controls a { padding: 6px 12px; }
 #departure-location, #tatturist-excursions { scroll-margin-top: 12px; }
 .departure-block img {
  max-width: 100%;
@@ -235,7 +238,7 @@ footer {
 }
 #keyboard-resize-controls button {
  font-size: 20px;
- background-color: #12B9C9;
+ background-color: var(--hanuma-terracotta);
  color: white;
  border: none;
  border-radius: 6px;
@@ -245,7 +248,7 @@ footer {
  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 #keyboard-resize-controls button:hover {
- background-color: #0fa5b3;
+ background-color: var(--hanuma-terracotta-hover);
 }
 /* 🔥 Фикс бага Windows — скрываем лупу */
 img[alt="Search"] ,
@@ -311,32 +314,10 @@ div[class*="magnifier"] {
   <a href="#tatturist-excursions" class="button">Смотреть популярные экскурсии</a>
   <a href="#departure-location" class="button">Место отправления</a>
  </div>
- <p class="departure-summary"><strong>Ориентир для посадки:</strong> Богоявленская колокольня, улица Баумана. Точка сбора зависит от экскурсии. <a href="#departure-location">Фото места отправления</a></p>
- <div class="widget-controls">
-  <p id="widget-status" role="status">Загружаем экскурсии…</p>
-  <a id="widget-direct-link" href="https://www.tatturist.ru/widget/?partner=v1.339976.229515e88a6834077639acec4e7e37f7&amp;theme=light&amp;columns=3&amp;title=%D0%AD%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%BF%D0%BE+%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8">Открыть каталог отдельно</a>
- </div>
- <noscript><p>Чтобы открыть каталог на этой странице, включите JavaScript или воспользуйтесь ссылкой выше.</p></noscript>
+ <noscript><p>Чтобы открыть каталог на этой странице, включите JavaScript.</p></noscript>
  <div id="tatturist-excursions"></div>
 </div>
 <script defer src="./hanuma-widget.js" data-partner="v1.339976.229515e88a6834077639acec4e7e37f7" data-columns="3" data-theme="light" data-title="Экскурсии по Казани"></script>
-<script>
-(function () {
- var status = document.getElementById('widget-status');
- var mount = document.getElementById('tatturist-excursions');
- var timer = window.setTimeout(function () {
-  status.textContent = 'Каталог долго загружается. Попробуйте открыть его отдельно.';
- }, 8000);
- window.addEventListener('message', function (event) {
-  var frame = mount.querySelector('iframe');
-  if (!frame || event.source !== frame.contentWindow ||
-      (event.origin !== 'https://www.tatturist.ru' && event.origin !== 'https://tatturist.ru') ||
-      !event.data || event.data.type !== 'tatturist-widget-height') return;
-  window.clearTimeout(timer);
-  status.hidden = true;
- });
-}());
-</script>
 
 <div class="footer-buttons">
  <a href="#tatturist-excursions" class="button">Смотреть популярные экскурсии</a>
@@ -583,7 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
  top: -120px;
  left: 0;
  width: 100%;
- background: #4CAF50;
+ background: var(--hanuma-terracotta);
  color: white;
  padding: 15px 0;
  z-index: 999999;
